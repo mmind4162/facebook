@@ -12,36 +12,150 @@
         body {
             margin: 0;
             min-height: 100vh;
-            display: grid;
-            place-items: center;
-            background: #f3f4f6;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
             color: #1f2937;
-            font-family: Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 20px 24px;
+        }
+
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
         }
 
         main {
-            width: min(700px, calc(100% - 40px));
-            padding: 32px;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
         }
 
-        h1 {
-            margin-top: 0;
+        .hero {
+            padding: 48px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.12);
+        }
+
+        .hero h2 {
+            margin: 0 0 16px;
+            font-size: 38px;
             color: #2563eb;
         }
 
-        p {
+        .hero p {
             line-height: 1.7;
             color: #4b5563;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .skill-card {
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .skill-card h3 {
+            margin-top: 0;
+            color: #1e40af;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column;
+            }
+
+            .hero {
+                padding: 28px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
+    <header>
+        <nav>
+            <h1>Bilal's Portfolio</h1>
+            <a href="about.html">About Us</a>
+        </nav>
+    </header>
+
     <main>
-        <h1>Bilal's work</h1>
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores officia corrupti iusto ad non cupiditate natus quia doloribus reprehenderit. Corporis, asperiores. Impedit quas nisi quibusdam officiis eligendi est esse expedita.</p>
+        <section class="hero">
+            <h2>Bilal's Work</h2>
+            <p>
+                Welcome to my work portfolio. This page presents the projects and
+                skills I am developing while learning modern web technologies.
+                Every section represents a new step toward becoming a better
+                front-end developer.
+            </p>
+            <p>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                Asperiores officia corrupti iusto ad non cupiditate natus quia
+                doloribus reprehenderit. Corporis, asperiores. Impedit quas nisi
+                quibusdam officiis eligendi est esse expedita.
+            </p>
+        </section>
+
+        <section class="skills" aria-label="Skills">
+            <article class="skill-card">
+                <h3>HTML</h3>
+                <p>Building clean and semantic page structures.</p>
+            </article>
+            <article class="skill-card">
+                <h3>CSS</h3>
+                <p>Creating responsive layouts and modern designs.</p>
+            </article>
+            <article class="skill-card">
+                <h3>Learning</h3>
+                <p>Practicing JavaScript and web development concepts.</p>
+            </article>
+        </section>
     </main>
+
+    <footer>
+        <p>&copy; 2026 Bilal's Portfolio</p>
+    </footer>
 </body>
 </html>

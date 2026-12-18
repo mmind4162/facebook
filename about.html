@@ -12,36 +12,175 @@
         body {
             margin: 0;
             min-height: 100vh;
-            display: grid;
-            place-items: center;
-            background: #f3f4f6;
+            background: #f8fafc;
             color: #1f2937;
-            font-family: Arial, sans-serif;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 18px 24px;
+        }
+
+        nav {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav h1 {
+            margin: 0;
+            color: #1e3a8a;
+        }
+
+        nav a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
         }
 
         main {
-            width: min(700px, calc(100% - 40px));
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 24px;
+        }
+
+        .panel {
             padding: 32px;
             background: #ffffff;
             border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
         }
 
-        h1 {
+        .panel h2 {
             margin-top: 0;
-            color: #2563eb;
+            color: #1d4ed8;
         }
 
         p {
             line-height: 1.7;
             color: #4b5563;
         }
+
+        .values {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .values li {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 6px;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .member {
+            padding: 20px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .member h3 {
+            margin-bottom: 8px;
+        }
+
+        .member p {
+            margin: 0;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding: 24px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+
+            .about,
+            .team {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
+    <header>
+        <nav>
+            <h1>Our Website</h1>
+            <a href="bilal.html">View Work</a>
+        </nav>
+    </header>
+
     <main>
-        <h1>About Us</h1>
-        <p>Welcome to our website. We are learning web development and building simple, useful pages with HTML.</p>
+        <section class="about">
+            <article class="panel">
+                <h2>About Us</h2>
+                <p>
+                    Welcome to our website. We are learning web development and
+                    building simple, useful pages with HTML and CSS.
+                </p>
+                <p>
+                    Our goal is to create clear, accessible, and visually appealing
+                    experiences. We practice one concept at a time and turn each
+                    lesson into a real project.
+                </p>
+            </article>
+
+            <aside class="panel">
+                <h2>Our Values</h2>
+                <ul class="values">
+                    <li>Keep learning every day</li>
+                    <li>Write clean code</li>
+                    <li>Respect accessible design</li>
+                    <li>Work as a team</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="team" aria-label="Team information">
+            <article class="member">
+                <h3>Bilal</h3>
+                <p>Web Developer</p>
+            </article>
+            <article class="member">
+                <h3>HTML</h3>
+                <p>Structure</p>
+            </article>
+            <article class="member">
+                <h3>CSS</h3>
+                <p>Design</p>
+            </article>
+        </section>
     </main>
+
+    <footer>
+        <p>&copy; 2026 Our Website</p>
+    </footer>
 </body>
 </html>
