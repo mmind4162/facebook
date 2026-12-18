@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Welcome to Rayyan - a place for thoughtful ideas and meaningful connections.">
+    <title>Rayyan | Ideas that bring us together</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --ink: #172033;
+            --muted: #64748b;
+            --pale: #eff6ff;
+            --line: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--white);
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: rgb(255 255 255 / 94%);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+        }
+
+        nav,
+        .nav-links,
+        .hero-layout,
+        .hero-actions,
+        .about-layout,
+        .footer-layout {
+            display: flex;
+            align-items: center;
+        }
+
+        nav,
+        .about-layout,
+        .footer-layout {
+            justify-content: space-between;
+        }
+
+        nav {
+            min-height: 76px;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .nav-cta {
+            padding: 11px 17px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .hero {
+            padding: 76px 0 84px;
+            background: linear-gradient(135deg, #f8fbff, var(--pale));
+        }
+
+        .hero-layout {
+            gap: 56px;
+        }
+
+        .hero-copy,
+        .hero-visual {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        h1 {
+            margin: 0 0 20px;
+            font-size: clamp(42px, 6vw, 68px);
+            letter-spacing: -0.055em;
+            line-height: 1.04;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .hero-copy p,
+        .about-layout p {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 20px;
+            border: 1px solid var(--primary);
+            border-radius: 9px;
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .button-secondary:hover {
+            background: #dbeafe;
+        }
+
+        .hero-image {
+            display: block;
+            width: 100%;
+            height: 400px;
+            border-radius: 22px;
+            object-fit: cover;
+            box-shadow: 0 24px 60px rgb(23 32 51 / 16%);
+        }
+
+        section {
+            padding: 76px 0;
+        }
+
+        .section-heading {
+            max-width: 640px;
+            margin: 0 auto 36px;
+            text-align: center;
+        }
+
+        .section-heading h2,
+        .about-layout h2,
+        .contact h2 {
+            margin: 0 0 12px;
+            font-size: clamp(30px, 4vw, 40px);
+            letter-spacing: -0.04em;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            padding: 26px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .about-strip {
+            background: #f8fafc;
+        }
+
+        .about-layout {
+            gap: 30px;
+        }
+
+        .about-layout p {
+            max-width: 720px;
+            margin-bottom: 0;
+        }
+
+        .contact {
+            padding: 64px 20px;
+            background: var(--primary);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 0 0 22px;
+            color: #dbeafe;
+        }
+
+        .contact .button {
+            border-color: var(--white);
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        footer {
+            padding: 24px 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        @media (max-width: 760px) {
+            .hero-layout,
+            .about-layout {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .hero-layout {
+                gap: 34px;
+            }
+
+            .hero-image {
+                height: 320px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: min(100% - 28px, 1120px);
+            }
+
+            nav {
+                min-height: 68px;
+            }
+
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+            }
+
+            .nav-links .nav-cta {
+                padding: 9px 11px;
+            }
+
+            .hero-image {
+                height: 260px;
+            }
+
+            section {
+                padding: 56px 0;
+            }
+
+            .footer-layout {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container" aria-label="Main navigation">
+            <a class="brand" href="index.html">Rayyan.</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a class="nav-cta" href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <span class="eyebrow">WELCOME TO RAYYAN</span>
+                    <h1>Good ideas bring us <span>together.</span></h1>
+                    <p>A friendly space for thoughtful ideas, useful tools, and meaningful connections. See what we are building and be part of the journey.</p>
+                    <div class="hero-actions">
+                        <a class="button" href="about.html">Discover our story</a>
+                        <a class="button button-secondary" href="#features">Explore more</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img
+                        class="hero-image"
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                        alt="A group sharing ideas and working together"
+                        fetchpriority="high"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>A little about what we do</h2>
+                    <p>We focus on the things that make every experience more helpful, welcoming, and inspiring.</p>
+                </div>
+                <div class="features">
+                    <article class="card">
+                        <h3>Ideas that matter</h3>
+                        <p>We turn curiosity into useful ideas and share what we learn along the way.</p>
+                    </article>
+                    <article class="card">
+                        <h3>People come first</h3>
+                        <p>We believe the best things are made with care, empathy, and a little teamwork.</p>
+                    </article>
+                    <article class="card">
+                        <h3>Always growing</h3>
+                        <p>Every new perspective is a chance to improve and make something better.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-strip">
+            <div class="container about-layout">
+                <div>
+                    <h2>Small steps. Big possibilities.</h2>
+                    <p>Rayyan is built around a simple belief: when people feel welcome to share and explore, great things can happen. Get to know the story and values behind our work.</p>
+                </div>
+                <a class="button" href="about.html">More about us</a>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2>Have an idea to share?</h2>
+            <p>We would love to hear from you. Let&apos;s start a conversation.</p>
+            <a class="button" href="mailto:hello@example.com">Get in touch</a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-layout">
+            <span>&copy; 2026 Rayyan. All rights reserved.</span>
+            <a href="about.html">Learn more about Rayyan</a>
+        </div>
+    </footer>
+</body>
+</html>
