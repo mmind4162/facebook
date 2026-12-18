@@ -58,10 +58,6 @@
             font-weight: 600;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
         .hero {
             padding: 80px 0;
             text-align: center;
@@ -133,14 +129,6 @@
             gap: 48px;
         }
 
-        .story-image {
-            display: block;
-            width: 100%;
-            min-height: 340px;
-            border-radius: 16px;
-            object-fit: cover;
-        }
-
         .story-content p {
             color: var(--muted);
             line-height: 1.8;
@@ -194,22 +182,13 @@
 
         @media (max-width: 700px) {
             .nav-links {
-                gap: 14px;
-                font-size: 14px;
+                display: none;
             }
 
             .grid,
             .story-content,
             .stats {
                 grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 52px 0;
-            }
-
-            .story-image {
-                min-height: 240px;
             }
         }
     </style>
@@ -239,15 +218,11 @@
                 <div>
                     <h2>Our Story</h2>
                     <p>What began as a small idea has grown into a community focused on making technology more welcoming. We believe thoughtful design and honest communication can make every online experience better.</p>
+                </div>
+                <div>
                     <h2>Our Mission</h2>
                     <p>Our mission is to build accessible products that empower people to learn, connect, and share their work with confidence.</p>
                 </div>
-                <img
-                    class="story-image"
-                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
-                    alt="A team working together around a table"
-                    loading="lazy"
-                >
             </div>
         </section>
 
